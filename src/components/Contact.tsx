@@ -97,7 +97,7 @@ export const Contact: React.FC = () => {
                   rel="noopener noreferrer"
                   className="editorial-link"
                 >
-                  <span>{brand.instagramHandlePlaceholder}</span>
+                  <span>{brand.instagramHandle}</span>
                   <ArrowUpRight size={15} strokeWidth={1.5} />
                 </a>
               </div>

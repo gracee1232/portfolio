@@ -35,15 +35,16 @@ const ReelPlayerCard: React.FC<{ reel: InstagramReel }> = ({ reel }) => {
               aria-label={`Close ${reel.title} player`}
               title="Back to cover"
             >
-              <X size={14} strokeWidth={1.75} />
+              <X size={14} strokeWidth={1.5} />
             </button>
           </div>
         ) : (
           <div className="reel-cover-trigger">
             <EditableMediaFrame
               src={reel.coverSrc}
-              label={reel.placeholderLabel}
-              instruction="Add reel cover (4:5)"
+              label={reel.placeholderTitle}
+              aspectLabel="4:5 REEL COVER"
+              instruction={reel.placeholderInstruction}
               aspectRatio="4/5"
               accept="image/*"
               darkSurface
@@ -51,13 +52,11 @@ const ReelPlayerCard: React.FC<{ reel: InstagramReel }> = ({ reel }) => {
             <button
               type="button"
               onClick={() => setIsPlaying(true)}
-              className="reel-play-overlay"
+              className="reel-play-bar"
               aria-label={`Play ${reel.title}`}
             >
-              <span className="reel-play-circle">
-                <Play size={18} strokeWidth={1.6} fill="currentColor" />
-              </span>
-              <span className="reel-play-label">PLAY REEL</span>
+              <Play size={13} strokeWidth={1.6} fill="currentColor" />
+              <span>PLAY REEL</span>
             </button>
           </div>
         )}
@@ -80,7 +79,7 @@ const ReelPlayerCard: React.FC<{ reel: InstagramReel }> = ({ reel }) => {
             className="ig-reel-link"
           >
             <span>INSTAGRAM</span>
-            <ArrowUpRight size={14} strokeWidth={1.6} />
+            <ArrowUpRight size={13} strokeWidth={1.5} />
           </a>
         </div>
       </div>
@@ -95,7 +94,7 @@ export const InstagramJourney: React.FC = () => {
     <section id="instagram" className="section section-sage">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.75, ease }}
@@ -105,7 +104,8 @@ export const InstagramJourney: React.FC = () => {
             <span className="section-kicker">{instagram.eyebrow}</span>
             <div className="ig-oversized-number">{instagram.bigNumber}</div>
             <div className="ig-stat-labels">
-              <span className="ig-stat-label">{instagram.label}</span>
+              <span>{instagram.label}</span>
+              <span className="ig-stat-sep">/</span>
               <span className="ig-stat-timeframe">{instagram.timeframe}</span>
             </div>
           </div>
@@ -119,50 +119,50 @@ export const InstagramJourney: React.FC = () => {
                 rel="noopener noreferrer"
                 className="editorial-link"
               >
-                <span>INSTAGRAM ACCOUNT ({brand.instagramHandlePlaceholder})</span>
-                <ArrowUpRight size={16} strokeWidth={1.5} />
+                <span>PUBLIC ACCOUNT · {brand.instagramHandle}</span>
+                <ArrowUpRight size={15} strokeWidth={1.5} />
               </a>
-              <span className="ig-link-note">
-                Update your profile URL in <code>src/data/portfolioData.ts</code>
-              </span>
             </div>
           </div>
         </motion.div>
 
-        {/* Insights Screenshot Placeholders */}
+        {/* Instagram Proof Screenshots */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.75, delay: 0.1, ease }}
+          transition={{ duration: 0.75, delay: 0.08, ease }}
           className="ig-screenshots-grid"
         >
           {instagram.screenshots.map((shot) => (
             <div key={shot.id} className="ig-screenshot-item">
               <EditableMediaFrame
                 src={shot.src}
-                label={shot.label}
-                instruction={shot.hint}
-                aspectRatio="9/14"
+                label={shot.title}
+                aspectLabel={shot.aspectLabel}
+                instruction={shot.instruction}
+                aspectRatio="9/18"
                 accept="image/*"
+                objectFit="contain"
                 darkSurface
               />
+              <span className="ig-screenshot-caption">{shot.title}</span>
             </div>
           ))}
         </motion.div>
 
-        {/* 4 Live Instagram Reels Showcase */}
+        {/* 4 Live Instagram Reels */}
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.75, delay: 0.15, ease }}
+          transition={{ duration: 0.75, delay: 0.12, ease }}
           className="ig-reels-section"
         >
           <div className="ig-reels-header">
-            <span className="section-kicker">REEL ARCHIVE &amp; LIVE PLAYER</span>
+            <span className="section-kicker">PUBLISHED REELS · LIVE PLAYER</span>
             <p className="ig-reels-note">
-              Click any reel cover to play it directly on the page or open on Instagram.
+              Play any Reel inline or open directly on Instagram.
             </p>
           </div>
 

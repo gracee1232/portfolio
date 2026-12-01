@@ -5,22 +5,26 @@ interface EditableMediaFrameProps {
   src?: string;
   mediaType?: "image" | "video";
   label: string;
+  aspectLabel?: string;
   instruction?: string;
   aspectRatio?: string;
   accept?: string;
   className?: string;
   darkSurface?: boolean;
+  objectFit?: "cover" | "contain";
 }
 
 export const EditableMediaFrame: React.FC<EditableMediaFrameProps> = ({
   src = "",
   mediaType = "image",
   label,
+  aspectLabel,
   instruction,
   aspectRatio = "4/5",
   accept = "image/*,video/*",
   className = "",
   darkSurface = false,
+  objectFit = "cover",
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [localSrc, setLocalSrc] = useState<string>("");
@@ -50,12 +54,6 @@ export const EditableMediaFrame: React.FC<EditableMediaFrameProps> = ({
       } ${className}`}
       style={{ aspectRatio }}
     >
-      {/* Subtle editorial corner ticks */}
-      <span className="frame-tick frame-tick--tl" aria-hidden="true" />
-      <span className="frame-tick frame-tick--tr" aria-hidden="true" />
-      <span className="frame-tick frame-tick--bl" aria-hidden="true" />
-      <span className="frame-tick frame-tick--br" aria-hidden="true" />
-
       {activeSrc ? (
         <>
           {activeType === "video" ? (
@@ -64,12 +62,14 @@ export const EditableMediaFrame: React.FC<EditableMediaFrameProps> = ({
               controls
               playsInline
               className="media-frame__asset"
+              style={{ objectFit }}
             />
           ) : (
             <img
               src={activeSrc}
               alt={label}
               className="media-frame__asset"
+              style={{ objectFit }}
               loading="lazy"
             />
           )}
@@ -81,12 +81,15 @@ export const EditableMediaFrame: React.FC<EditableMediaFrameProps> = ({
               aria-label={`Remove preview for ${label}`}
               title="Remove local preview"
             >
-              <X size={14} strokeWidth={1.75} />
+              <X size={14} strokeWidth={1.5} />
             </button>
           )}
         </>
       ) : (
         <div className="media-frame__empty">
+          {aspectLabel && (
+            <span className="media-frame__ratio">{aspectLabel}</span>
+          )}
           <span className="media-frame__label">{label}</span>
           {instruction && (
             <span className="media-frame__instruction">{instruction}</span>
@@ -96,8 +99,8 @@ export const EditableMediaFrame: React.FC<EditableMediaFrameProps> = ({
             onClick={() => inputRef.current?.click()}
             className="media-frame__upload-btn"
           >
-            <Upload size={13} strokeWidth={1.6} />
-            <span>Preview Media</span>
+            <Upload size={12} strokeWidth={1.5} />
+            <span>Upload Preview</span>
           </button>
         </div>
       )}

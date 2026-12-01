@@ -12,14 +12,14 @@ export const Experience: React.FC = () => {
     <section id="experience" className="section section-divider">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.75, ease }}
           className="section-header-editorial"
         >
           <div>
-            <span className="section-kicker">02 — EXPERIENCE</span>
+            <span className="section-kicker">02 — SELECTED CASE STUDIES</span>
             <h2 className="section-heading">{experience.heading}</h2>
           </div>
           <p className="section-supporting">{experience.supportingText}</p>
@@ -31,17 +31,18 @@ export const Experience: React.FC = () => {
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.75, delay: 0.08, ease }}
+                transition={{ duration: 0.75, delay: 0.06, ease }}
                 className={`experience-row ${isEven ? "experience-row--reverse" : ""}`}
               >
                 <div className="experience-row__media">
                   <EditableMediaFrame
                     src={project.mediaSrc}
                     mediaType={project.mediaType}
-                    label={project.placeholderLabel}
+                    label={project.placeholderTitle}
+                    aspectLabel={project.aspectLabel}
                     instruction={project.placeholderInstruction}
                     aspectRatio={project.aspect}
                   />
@@ -53,15 +54,13 @@ export const Experience: React.FC = () => {
                     <span className="project-category">{project.category}</span>
                   </div>
 
-                  <h3 className="project-headline">
-                    {project.number} — {project.title}
-                  </h3>
+                  <h3 className="project-headline">{project.title}</h3>
 
                   <p className="project-description">{project.description}</p>
 
                   <dl className="project-credits">
                     <div className="project-credit-row">
-                      <dt>My contribution</dt>
+                      <dt>Contribution</dt>
                       <dd>{project.contribution}</dd>
                     </div>
                     <div className="project-credit-row">

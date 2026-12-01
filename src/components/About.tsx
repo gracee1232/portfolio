@@ -13,7 +13,7 @@ export const About: React.FC = () => {
       <div className="container">
         <div className="about-grid">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.75, ease }}
@@ -21,7 +21,8 @@ export const About: React.FC = () => {
           >
             <EditableMediaFrame
               src={about.profilePhotoSrc}
-              label={about.profilePhotoLabel}
+              label={about.profilePhotoTitle}
+              aspectLabel={about.profileAspectLabel}
               instruction={about.profilePhotoInstruction}
               aspectRatio="3/4"
               accept="image/*"
@@ -29,10 +30,10 @@ export const About: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.75, delay: 0.12, ease }}
+            transition={{ duration: 0.75, delay: 0.1, ease }}
             className="about-copy-col"
           >
             <span className="section-kicker">01 — ABOUT</span>

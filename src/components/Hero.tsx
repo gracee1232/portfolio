@@ -12,34 +12,28 @@ export const Hero: React.FC = () => {
   return (
     <section id="top" className="hero-section">
       <div className="container">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease }}
-          className="eyebrow"
-        >
-          {hero.eyebrow}
-        </motion.p>
-
         <div className="hero-layout">
           <div className="hero-typography">
-            <div className="hero-name-row">
-              <motion.span
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.08, ease }}
-                className="hero-name"
-              >
-                {brand.wordmark}
-              </motion.span>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease }}
+              className="hero-identity-block"
+            >
+              <span className="hero-name">{brand.wordmark}</span>
+              <ul className="hero-roles-list" aria-label="Roles">
+                {hero.roles.map((role) => (
+                  <li key={role}>{role}</li>
+                ))}
+              </ul>
+            </motion.div>
 
             <h1 className="hero-headline">
               <span className="line-mask">
                 <motion.span
                   initial={{ y: "100%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
-                  transition={{ duration: 0.85, delay: 0.14, ease }}
+                  transition={{ duration: 0.85, delay: 0.12, ease }}
                   className="line-inner"
                 >
                   {hero.headlineLine1}
@@ -49,7 +43,7 @@ export const Hero: React.FC = () => {
                 <motion.span
                   initial={{ y: "100%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
-                  transition={{ duration: 0.85, delay: 0.24, ease }}
+                  transition={{ duration: 0.85, delay: 0.22, ease }}
                   className="line-inner hero-headline--italic"
                 >
                   {hero.headlineLine2}
@@ -58,23 +52,23 @@ export const Hero: React.FC = () => {
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.34, ease }}
+              transition={{ duration: 0.75, delay: 0.32, ease }}
               className="hero-description"
             >
-              {hero.description}
+              {hero.intro}
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.42, ease }}
+              transition={{ duration: 0.75, delay: 0.4, ease }}
               className="hero-actions"
             >
               <a href="#selected-work" className="btn-editorial btn-editorial--primary">
                 <span>{hero.primaryCta}</span>
-                <ArrowDownRight size={16} strokeWidth={1.5} />
+                <ArrowDownRight size={15} strokeWidth={1.5} />
               </a>
               <a href="#contact" className="btn-editorial btn-editorial--secondary">
                 {hero.secondaryCta}
@@ -83,23 +77,30 @@ export const Hero: React.FC = () => {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.25, ease }}
+            transition={{ duration: 0.85, delay: 0.2, ease }}
             className="hero-portrait-col"
           >
-            <div className="hero-portrait-wrapper">
-              <EditableMediaFrame
-                src={hero.portraitSrc}
-                label={hero.portraitLabel}
-                instruction={hero.portraitInstruction}
-                aspectRatio="4/5"
-                accept="image/*"
-              />
-              <div className="hero-portrait-caption">
-                <span>PORTRAIT / 00</span>
-                <span>{brand.location.toUpperCase()}</span>
+            <div className="hero-portrait-stage">
+              <div className="hero-portrait-frame">
+                <EditableMediaFrame
+                  src={hero.portraitSrc}
+                  label={hero.portraitTitle}
+                  aspectLabel={hero.portraitAspectLabel}
+                  instruction={hero.portraitInstruction}
+                  aspectRatio="4/5"
+                  accept="image/*"
+                />
               </div>
+              <span className="hero-vertical-location" aria-label="Location">
+                {brand.location.toUpperCase()}
+              </span>
+            </div>
+
+            <div className="hero-portrait-caption">
+              <span>PORTFOLIO EDITION</span>
+              <span>{hero.pageNumber}</span>
             </div>
           </motion.div>
         </div>
@@ -107,7 +108,7 @@ export const Hero: React.FC = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.8, delay: 0.55 }}
           className="scroll-indicator"
         >
           <span className="scroll-indicator__line" aria-hidden="true" />

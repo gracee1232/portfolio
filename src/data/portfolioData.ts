@@ -6,10 +6,11 @@ export interface ExperienceProject {
   description: string;
   contribution: string;
   editing: string;
-  aspect: "16/10" | "4/5" | "4/3";
+  aspect: "16/10" | "4/5" | "3/2";
+  aspectLabel: string;
   mediaSrc?: string;
   mediaType?: "image" | "video";
-  placeholderLabel: string;
+  placeholderTitle: string;
   placeholderInstruction: string;
 }
 
@@ -19,11 +20,13 @@ export interface InstagramReel {
   title: string;
   url: string;
   coverSrc?: string;
-  placeholderLabel: string;
+  placeholderTitle: string;
+  placeholderInstruction: string;
 }
 
 export interface GalleryItem {
   id: string;
+  index: string;
   title: string;
   category:
     | "Promotional Frames"
@@ -32,11 +35,13 @@ export interface GalleryItem {
     | "Business Content"
     | "Personal Experiments"
     | "Visual References";
-  proportion: "4/5" | "3/4" | "16/9" | "1/1";
+  proportion: "4/5" | "16/9" | "1/1" | "3/4";
+  sizeClass: "large-portrait" | "wide-cinematic" | "supporting-square" | "supporting-portrait";
+  aspectLabel: string;
   mediaSrc?: string;
   mediaType?: "image" | "video";
-  placeholderLabel: string;
-  placeholderHint: string;
+  placeholderTitle: string;
+  placeholderInstruction: string;
 }
 
 export interface ProcessStep {
@@ -47,32 +52,36 @@ export interface ProcessStep {
 
 /**
  * CENTRALIZED PORTFOLIO CONTENT
- * Update your profile photo, project images/videos, Instagram URL,
- * and gallery items here without touching any component code.
+ * Replace any mediaSrc with a path in /public/assets/ (e.g. "/assets/my-photo.jpg")
+ * without touching component code.
  */
 export const portfolioData = {
   brand: {
     name: "Gracee Patidar",
     wordmark: "GRACEE PATIDAR",
-    roleLine: "SOCIAL MEDIA EXECUTIVE · CONTENT CREATOR · INDORE, INDIA",
     location: "Indore, India",
     email: "patidargracee@gmail.com",
     instagramProfileUrl: "https://www.instagram.com/graciiecore/",
-    instagramHandlePlaceholder: "@graciiecore",
+    instagramHandle: "@graciiecore",
     year: "2026",
   },
 
   hero: {
-    eyebrow: "SOCIAL MEDIA EXECUTIVE · CONTENT CREATOR · INDORE, INDIA",
+    roles: [
+      "SOCIAL MEDIA EXECUTIVE",
+      "CONTENT CREATOR",
+      "VIDEO CONTENT SPECIALIST",
+    ],
     headlineLine1: "Creating Content.",
     headlineLine2: "Capturing Attention.",
-    description:
-      "I create visual stories, capture brand moments, and explore the creative possibilities of social media.",
+    intro: "Capturing brand moments and creating visual stories through content.",
     primaryCta: "EXPLORE MY WORK",
     secondaryCta: "LET'S CONNECT",
-    portraitSrc: "/assets/portrait-rooftop.jpg",
-    portraitLabel: "Gracee Patidar — Editorial Portrait",
-    portraitInstruction: "Add a 4:5 vertical portrait in src/data/portfolioData.ts or preview locally",
+    portraitSrc: "", // Add high-res portrait e.g. "/assets/gracee-hero.jpg"
+    portraitTitle: "Editorial Portrait",
+    portraitAspectLabel: "4:5 PORTRAIT",
+    portraitInstruction: "Upload a high-resolution vertical portrait of Gracee",
+    pageNumber: "01 / 07",
   },
 
   about: {
@@ -83,10 +92,11 @@ export const portfolioData = {
       "I'm continuously learning, experimenting, and developing my understanding of social media and digital content.",
     ],
     location: "Indore, India",
-    focus: "Video Shooting, Content Creation & Visual Storytelling",
-    profilePhotoSrc: "/assets/portrait-indoor.jpg",
-    profilePhotoLabel: "Gracee Patidar — Profile Portrait",
-    profilePhotoInstruction: "Upload a clean 3:4 portrait photograph of Gracee",
+    focus: "Video Shooting · Content Capture · Visual Storytelling",
+    profilePhotoSrc: "", // Add high-res portrait e.g. "/assets/gracee-about.jpg"
+    profilePhotoTitle: "Profile Photography",
+    profileAspectLabel: "3:4 PORTRAIT",
+    profilePhotoInstruction: "Upload a natural editorial photograph of Gracee",
   },
 
   experience: {
@@ -97,64 +107,68 @@ export const portfolioData = {
       {
         id: "computer-retail",
         number: "01",
-        title: "COMPUTER RETAIL",
+        title: "Computer Retail",
         category: "Retail / Technology",
         description: "Promotional video shoot for a computer business.",
         contribution: "Video shooting and content capture.",
         editing: "Handled by the company.",
         aspect: "16/10",
+        aspectLabel: "16:10 EDITORIAL",
         mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "01 — Computer Retail Shoot",
-        placeholderInstruction: "Replace with raw frame or shoot still (16:10)",
+        placeholderTitle: "01 — Computer Retail",
+        placeholderInstruction: "Upload raw shoot frame or promotional video clip",
       },
       {
         id: "fashion-apparel",
         number: "02",
-        title: "FASHION & APPAREL",
+        title: "Fashion & Apparel",
         category: "Fashion / Retail",
         description: "Promotional content shoot for a clothing store.",
         contribution: "Video shooting and content capture.",
         editing: "Handled by the company.",
         aspect: "4/5",
-        mediaSrc: "/assets/fashion-zudio.jpg",
+        aspectLabel: "4:5 PORTRAIT",
+        mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "02 — Fashion & Apparel Shoot",
-        placeholderInstruction: "Replace with clothing store frame or clip (4:5)",
+        placeholderTitle: "02 — Fashion & Apparel",
+        placeholderInstruction: "Upload clothing store shoot photograph or video",
       },
       {
         id: "solar-energy",
         number: "03",
-        title: "SOLAR ENERGY",
+        title: "Solar Energy",
         category: "Renewable Energy",
         description: "Promotional video shoot for a solar energy business.",
         contribution: "Video shooting and content capture.",
         editing: "Handled by the company.",
-        aspect: "4/3",
+        aspect: "3/2",
+        aspectLabel: "3:2 LANDSCAPE",
         mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "03 — Solar Energy Shoot",
-        placeholderInstruction: "Replace with on-site solar installation frame (4:3)",
+        placeholderTitle: "03 — Solar Energy",
+        placeholderInstruction: "Upload on-location solar business shoot media",
       },
       {
-        id: "brand-promotion",
+        id: "business-promotion",
         number: "04",
-        title: "BRAND PROMOTION",
-        category: "Business Promotion",
+        title: "Business Promotion",
+        category: "Commercial Shoot",
         description: "Promotional video shoot for another business.",
         contribution: "Video shooting and content capture.",
         editing: "Handled by the company.",
         aspect: "16/10",
-        mediaSrc: "/assets/work-laptop.jpg",
+        aspectLabel: "16:10 EDITORIAL",
+        mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "04 — Brand Promotion Shoot",
-        placeholderInstruction: "Replace with promotional shoot frame or video (16:10)",
+        placeholderTitle: "04 — Business Promotion",
+        placeholderInstruction: "Upload promotional shoot photograph or video",
       },
     ] as ExperienceProject[],
   },
 
   instagram: {
-    eyebrow: "INSTAGRAM JOURNEY",
+    eyebrow: "INSTAGRAM ACHIEVEMENT",
     bigNumber: "130K+",
     label: "TOTAL VIEWS",
     timeframe: "FIRST 30 DAYS",
@@ -163,15 +177,17 @@ export const portfolioData = {
     screenshots: [
       {
         id: "ig-screenshot-1",
-        label: "@graciiecore Profile & 30-Day Views",
-        hint: "30-day views summary screenshot",
+        title: "Instagram Profile — @graciiecore",
+        aspectLabel: "9:19 MOBILE SCREENSHOT",
+        instruction: "Personal public Instagram account showing 1.3L views in 30 days",
         src: "/assets/instagram-profile-graciiecore.jpg",
       },
       {
         id: "ig-screenshot-2",
-        label: "1.3L Views Dashboard Highlight",
-        hint: "Personal account reel performance",
-        src: "/assets/dashboard-130k.jpg",
+        title: "Instagram Insights Screenshot",
+        aspectLabel: "9:16 SCREENSHOT",
+        instruction: "Upload your Instagram Insights views breakdown screenshot",
+        src: "",
       },
     ],
     reels: [
@@ -180,32 +196,36 @@ export const portfolioData = {
         number: "01",
         title: "Instagram Reel 01",
         url: "https://www.instagram.com/reel/DUzuk5WiNpR/?psln=MTQwOHExODR1ZmlsNg==",
-        coverSrc: "/assets/reel-group-1.jpg",
-        placeholderLabel: "Reel 01 Cover",
+        coverSrc: "",
+        placeholderTitle: "Reel 01 Cover",
+        placeholderInstruction: "Upload 4:5 Reel cover or click Play Reel",
       },
       {
         id: "reel-2",
         number: "02",
         title: "Instagram Reel 02",
         url: "https://www.instagram.com/reel/DWGHH_3iITb/?exln=cDV1Z2VpcW9hM2Jm",
-        coverSrc: "/assets/reel-group-2.jpg",
-        placeholderLabel: "Reel 02 Cover",
+        coverSrc: "",
+        placeholderTitle: "Reel 02 Cover",
+        placeholderInstruction: "Upload 4:5 Reel cover or click Play Reel",
       },
       {
         id: "reel-3",
         number: "03",
         title: "Instagram Reel 03",
         url: "https://www.instagram.com/reel/DgW9Yvkxhv0/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
-        coverSrc: "/assets/reel-trio-3.jpg",
-        placeholderLabel: "Reel 03 Cover",
+        coverSrc: "",
+        placeholderTitle: "Reel 03 Cover",
+        placeholderInstruction: "Upload 4:5 Reel cover or click Play Reel",
       },
       {
         id: "reel-4",
         number: "04",
         title: "Instagram Reel 04",
         url: "https://www.instagram.com/reel/DgZmnkTosML/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
-        coverSrc: "/assets/portrait-blue.jpg",
-        placeholderLabel: "Reel 04 Cover",
+        coverSrc: "",
+        placeholderTitle: "Reel 04 Cover",
+        placeholderInstruction: "Upload 4:5 Reel cover or click Play Reel",
       },
     ] as InstagramReel[],
   },
@@ -215,63 +235,81 @@ export const portfolioData = {
     items: [
       {
         id: "gal-1",
-        title: "Apparel Store Collection Frame",
+        index: "01",
+        title: "Promotional Shoot — Lead Portrait Frame",
         category: "Promotional Frames",
         proportion: "4/5",
-        mediaSrc: "/assets/fashion-zudio.jpg",
+        sizeClass: "large-portrait",
+        aspectLabel: "4:5 PORTRAIT",
+        mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "Promotional Video Frame",
-        placeholderHint: "Upload 4:5 promotional shoot frame",
+        placeholderTitle: "Promotional Video Frame",
+        placeholderInstruction: "Upload high-res 4:5 promotional video still",
       },
       {
         id: "gal-2",
-        title: "Vertical Reel Cover Study",
-        category: "Instagram Reel Covers",
-        proportion: "3/4",
-        mediaSrc: "/assets/portrait-blue.jpg",
+        index: "02",
+        title: "On-Location Cinematography Study",
+        category: "Behind the Scenes",
+        proportion: "16/9",
+        sizeClass: "wide-cinematic",
+        aspectLabel: "16:9 CINEMATIC",
+        mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "Instagram Reel Cover",
-        placeholderHint: "Upload 3:4 reel cover composition",
+        placeholderTitle: "Behind-the-Scenes Wide Frame",
+        placeholderInstruction: "Upload 16:9 behind-the-scenes photograph",
       },
       {
         id: "gal-3",
-        title: "Workday Reel & Behind the Scenes",
-        category: "Behind the Scenes",
-        proportion: "16/9",
-        mediaSrc: "/assets/work-laptop.jpg",
+        index: "03",
+        title: "Instagram Reel Cover Composition",
+        category: "Instagram Reel Covers",
+        proportion: "3/4",
+        sizeClass: "supporting-portrait",
+        aspectLabel: "3:4 PORTRAIT",
+        mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "Behind-the-Scenes Shot",
-        placeholderHint: "Upload 16:9 BTS shoot moment",
+        placeholderTitle: "Reel Cover Design",
+        placeholderInstruction: "Upload 3:4 Instagram Reel cover image",
       },
       {
         id: "gal-4",
-        title: "Editorial Lifestyle Frame",
+        index: "04",
+        title: "Commercial Storefront Detail",
         category: "Business Content",
         proportion: "1/1",
-        mediaSrc: "/assets/portrait-pink.jpg",
+        sizeClass: "supporting-square",
+        aspectLabel: "1:1 SQUARE",
+        mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "Business Content Frame",
-        placeholderHint: "Upload 1:1 business shoot still",
+        placeholderTitle: "Business Content Still",
+        placeholderInstruction: "Upload 1:1 business content photograph",
       },
       {
         id: "gal-5",
-        title: "Short-Form Hook Experiment",
+        index: "05",
+        title: "Personal Short-Form Visual Experiment",
         category: "Personal Experiments",
         proportion: "4/5",
-        mediaSrc: "/assets/reel-trio-3.jpg",
+        sizeClass: "large-portrait",
+        aspectLabel: "4:5 PORTRAIT",
+        mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "Personal Content Experiment",
-        placeholderHint: "Upload 4:5 personal reel still",
+        placeholderTitle: "Personal Content Experiment",
+        placeholderInstruction: "Upload 4:5 personal content frame",
       },
       {
         id: "gal-6",
-        title: "Golden Hour Architectural Portrait",
+        index: "06",
+        title: "Visual Direction & Mood Reference",
         category: "Visual References",
         proportion: "16/9",
-        mediaSrc: "/assets/portrait-rooftop.jpg",
+        sizeClass: "wide-cinematic",
+        aspectLabel: "16:9 CINEMATIC",
+        mediaSrc: "",
         mediaType: "image",
-        placeholderLabel: "Creative Visual Reference",
-        placeholderHint: "Upload 16:9 visual direction frame",
+        placeholderTitle: "Creative Visual Reference",
+        placeholderInstruction: "Upload 16:9 creative direction reference",
       },
     ] as GalleryItem[],
   },
