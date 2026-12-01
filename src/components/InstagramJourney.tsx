@@ -1,10 +1,92 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { portfolioData } from "../data/portfolioData";
+import { ArrowUpRight, Play, X } from "lucide-react";
+import { portfolioData, type InstagramReel } from "../data/portfolioData";
 import { EditableMediaFrame } from "./EditableMediaFrame";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+function getInstagramEmbedUrl(url: string): string | null {
+  const match = url.match(/instagram\.com\/(?:reel|p)\/([^/?#]+)/i);
+  if (!match?.[1]) return null;
+  return `https://www.instagram.com/reel/${match[1]}/embed/`;
+}
+
+const ReelPlayerCard: React.FC<{ reel: InstagramReel }> = ({ reel }) => {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const embedUrl = getInstagramEmbedUrl(reel.url);
+
+  return (
+    <div className="ig-reel-column">
+      <div className="reel-player-box">
+        {isPlaying && embedUrl ? (
+          <div className="reel-embed-wrap">
+            <iframe
+              src={embedUrl}
+              title={reel.title}
+              className="reel-embed-iframe"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+            />
+            <button
+              type="button"
+              onClick={() => setIsPlaying(false)}
+              className="reel-close-btn"
+              aria-label={`Close ${reel.title} player`}
+              title="Back to cover"
+            >
+              <X size={14} strokeWidth={1.75} />
+            </button>
+          </div>
+        ) : (
+          <div className="reel-cover-trigger">
+            <EditableMediaFrame
+              src={reel.coverSrc}
+              label={reel.placeholderLabel}
+              instruction="Add reel cover (4:5)"
+              aspectRatio="4/5"
+              accept="image/*"
+              darkSurface
+            />
+            <button
+              type="button"
+              onClick={() => setIsPlaying(true)}
+              className="reel-play-overlay"
+              aria-label={`Play ${reel.title}`}
+            >
+              <span className="reel-play-circle">
+                <Play size={18} strokeWidth={1.6} fill="currentColor" />
+              </span>
+              <span className="reel-play-label">PLAY REEL</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="ig-reel-meta">
+        <span className="ig-reel-num">{reel.number}</span>
+        <div className="ig-reel-actions">
+          <button
+            type="button"
+            onClick={() => setIsPlaying((prev) => !prev)}
+            className="ig-reel-toggle-btn"
+          >
+            {isPlaying ? "SHOW COVER" : "PLAY INLINE"}
+          </button>
+          <a
+            href={reel.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ig-reel-link"
+          >
+            <span>INSTAGRAM</span>
+            <ArrowUpRight size={14} strokeWidth={1.6} />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export const InstagramJourney: React.FC = () => {
   const { instagram, brand } = portfolioData;
@@ -78,36 +160,15 @@ export const InstagramJourney: React.FC = () => {
           className="ig-reels-section"
         >
           <div className="ig-reels-header">
-            <span className="section-kicker">REEL ARCHIVE &amp; POST PREVIEWS</span>
+            <span className="section-kicker">REEL ARCHIVE &amp; LIVE PLAYER</span>
             <p className="ig-reels-note">
-              Direct links to published Instagram Reels with editable cover placeholders.
+              Click any reel cover to play it directly on the page or open on Instagram.
             </p>
           </div>
 
           <div className="ig-reels-grid">
             {instagram.reels.map((reel) => (
-              <div key={reel.id} className="ig-reel-column">
-                <EditableMediaFrame
-                  src={reel.coverSrc}
-                  label={reel.placeholderLabel}
-                  instruction="Add reel cover (4:5)"
-                  aspectRatio="4/5"
-                  accept="image/*"
-                  darkSurface
-                />
-                <div className="ig-reel-meta">
-                  <span className="ig-reel-num">{reel.number}</span>
-                  <a
-                    href={reel.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ig-reel-link"
-                  >
-                    <span>WATCH ON INSTAGRAM</span>
-                    <ArrowUpRight size={14} strokeWidth={1.6} />
-                  </a>
-                </div>
-              </div>
+              <ReelPlayerCard key={reel.id} reel={reel} />
             ))}
           </div>
         </motion.div>
