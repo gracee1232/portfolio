@@ -48,7 +48,7 @@ export const Experience: React.FC = () => {
                 label={project.placeholderTitle}
                 aspectLabel={project.aspectLabel}
                 instruction={project.placeholderInstruction}
-                aspectRatio="16/10"
+                aspectRatio={project.aspect}
               />
 
               <div className="wf-project-card__body">

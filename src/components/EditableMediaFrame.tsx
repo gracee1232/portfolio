@@ -59,8 +59,12 @@ export const EditableMediaFrame: React.FC<EditableMediaFrameProps> = ({
           {activeType === "video" ? (
             <video
               src={activeSrc}
+              autoPlay
+              muted
+              loop
               controls
               playsInline
+              preload="metadata"
               className="media-frame__asset"
               style={{ objectFit }}
             />
