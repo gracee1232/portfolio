@@ -17,71 +17,85 @@ const ReelPlayerCard: React.FC<{ reel: InstagramReel }> = ({ reel }) => {
   const embedUrl = getInstagramEmbedUrl(reel.url);
 
   return (
-    <div className="ig-reel-column">
-      <div className="reel-player-box">
-        {isPlaying && embedUrl ? (
-          <div className="reel-embed-wrap">
+    <div className="wf-reel-card">
+      <div className="wf-reel-card__bar">
+        <span className="wf-mono-xs">REEL {reel.number}</span>
+        {reel.videoSrc ? (
+          <span className="wf-pill-highlight">LIVE</span>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setIsPlaying((prev) => !prev)}
+            className="wf-reel-toggle"
+          >
+            {isPlaying ? "COVER" : "PLAY"}
+          </button>
+        )}
+      </div>
+
+      <div className="wf-reel-box">
+        {reel.videoSrc ? (
+          <video
+            src={reel.videoSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            className="wf-reel-video"
+          />
+        ) : isPlaying && embedUrl ? (
+          <div className="wf-reel-embed">
             <iframe
               src={embedUrl}
               title={reel.title}
-              className="reel-embed-iframe"
+              className="wf-reel-iframe"
               allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
               allowFullScreen
             />
             <button
               type="button"
               onClick={() => setIsPlaying(false)}
-              className="reel-close-btn"
-              aria-label={`Close ${reel.title} player`}
-              title="Back to cover"
+              className="wf-reel-close"
+              aria-label={`Close ${reel.title}`}
             >
-              <X size={14} strokeWidth={1.5} />
+              <X size={14} strokeWidth={1.75} />
             </button>
           </div>
         ) : (
-          <div className="reel-cover-trigger">
+          <div className="wf-reel-cover">
             <EditableMediaFrame
               src={reel.coverSrc}
               label={reel.placeholderTitle}
-              aspectLabel="4:5 REEL COVER"
+              aspectLabel="4:5 REEL"
               instruction={reel.placeholderInstruction}
               aspectRatio="4/5"
               accept="image/*"
-              darkSurface
             />
             <button
               type="button"
               onClick={() => setIsPlaying(true)}
-              className="reel-play-bar"
+              className="wf-reel-play-btn"
               aria-label={`Play ${reel.title}`}
             >
-              <Play size={13} strokeWidth={1.6} fill="currentColor" />
+              <Play size={13} strokeWidth={1.75} fill="currentColor" />
               <span>PLAY REEL</span>
             </button>
           </div>
         )}
       </div>
 
-      <div className="ig-reel-meta">
-        <span className="ig-reel-num">{reel.number}</span>
-        <div className="ig-reel-actions">
-          <button
-            type="button"
-            onClick={() => setIsPlaying((prev) => !prev)}
-            className="ig-reel-toggle-btn"
-          >
-            {isPlaying ? "SHOW COVER" : "PLAY INLINE"}
-          </button>
-          <a
-            href={reel.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ig-reel-link"
-          >
-            <span>INSTAGRAM</span>
-            <ArrowUpRight size={13} strokeWidth={1.5} />
-          </a>
-        </div>
+      <div className="wf-reel-card__foot">
+        <a
+          href={reel.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="wf-link-inline"
+        >
+          <span>open on instagram</span>
+          <ArrowUpRight size={13} strokeWidth={1.75} />
+        </a>
       </div>
     </div>
   );
@@ -91,51 +105,45 @@ export const InstagramJourney: React.FC = () => {
   const { instagram, brand } = portfolioData;
 
   return (
-    <section id="instagram" className="section section-sage">
-      <div className="container">
+    <section id="instagram" className="wf-section wf-section--stone wf-border-top">
+      <div className="wf-container">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.75, ease }}
-          className="ig-hero-row"
+          transition={{ duration: 0.65, ease }}
+          className="wf-ig-top"
         >
-          <div className="ig-stat-block">
-            <span className="section-kicker">{instagram.eyebrow}</span>
-            <div className="ig-oversized-number">{instagram.bigNumber}</div>
-            <div className="ig-stat-labels">
-              <span>{instagram.label}</span>
-              <span className="ig-stat-sep">/</span>
-              <span className="ig-stat-timeframe">{instagram.timeframe}</span>
+          <div>
+            <span className="wf-mono-label">INSTAGRAM JOURNEY · {brand.instagramHandle}</span>
+            <div className="wf-ig-big-num">{instagram.bigNumber}</div>
+            <div className="wf-ig-badges">
+              <span className="wf-pill-highlight">{instagram.label}</span>
+              <span className="wf-pill-mono">{instagram.timeframe}</span>
             </div>
           </div>
 
-          <div className="ig-narrative-block">
-            <p className="ig-supporting-text">{instagram.supportingText}</p>
-            <div className="ig-account-link-wrap">
-              <a
-                href={brand.instagramProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-link"
-              >
-                <span>PUBLIC ACCOUNT · {brand.instagramHandle}</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} />
-              </a>
-            </div>
+          <div className="wf-ig-copy">
+            <p className="wf-handwritten wf-ig-hand">a fun experiment that took off</p>
+            <p className="wf-ig-desc">{instagram.supportingText}</p>
+            <a
+              href={brand.instagramProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="wf-btn wf-btn--primary"
+            >
+              <span>visit {brand.instagramHandle}</span>
+              <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
           </div>
         </motion.div>
 
-        {/* Instagram Proof Screenshots */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.75, delay: 0.08, ease }}
-          className="ig-screenshots-grid"
-        >
+        <div className="wf-ig-screenshots">
           {instagram.screenshots.map((shot) => (
-            <div key={shot.id} className="ig-screenshot-item">
+            <div key={shot.id} className="wf-frame-card">
+              <div className="wf-frame-card__bar">
+                <span className="wf-mono-xs">{shot.title}</span>
+              </div>
               <EditableMediaFrame
                 src={shot.src}
                 label={shot.title}
@@ -144,34 +152,22 @@ export const InstagramJourney: React.FC = () => {
                 aspectRatio="9/18"
                 accept="image/*"
                 objectFit="contain"
-                darkSurface
               />
-              <span className="ig-screenshot-caption">{shot.title}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* 4 Live Instagram Reels */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.75, delay: 0.12, ease }}
-          className="ig-reels-section"
-        >
-          <div className="ig-reels-header">
-            <span className="section-kicker">PUBLISHED REELS · LIVE PLAYER</span>
-            <p className="ig-reels-note">
-              Play any Reel inline or open directly on Instagram.
-            </p>
+        <div className="wf-ig-reels-wrap">
+          <div className="wf-ig-reels-head">
+            <span className="wf-mono-label">LIVE REEL PLAYER · 001 — 004</span>
+            <span className="wf-handwritten-sm">click play to watch inline</span>
           </div>
-
-          <div className="ig-reels-grid">
+          <div className="wf-ig-reels-grid">
             {instagram.reels.map((reel) => (
               <ReelPlayerCard key={reel.id} reel={reel} />
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

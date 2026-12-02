@@ -9,69 +9,65 @@ export const Experience: React.FC = () => {
   const { experience } = portfolioData;
 
   return (
-    <section id="experience" className="section section-divider">
-      <div className="container">
+    <section id="experience" className="wf-section wf-border-top">
+      <div className="wf-container">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.75, ease }}
-          className="section-header-editorial"
+          transition={{ duration: 0.65, ease }}
+          className="wf-section__head"
         >
           <div>
-            <span className="section-kicker">02 — SELECTED CASE STUDIES</span>
-            <h2 className="section-heading">{experience.heading}</h2>
+            <span className="wf-mono-label">Selected work &mdash; 4 paid shoots</span>
+            <h2 className="wf-h2">Experience in the frame</h2>
           </div>
-          <p className="section-supporting">{experience.supportingText}</p>
+          <p className="wf-handwritten wf-section__note">
+            a little showcase of my shoots
+          </p>
         </motion.div>
 
-        <div className="experience-editorial-list">
-          {experience.projects.map((project, index) => {
-            const isEven = index % 2 === 1;
-            return (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.75, delay: 0.06, ease }}
-                className={`experience-row ${isEven ? "experience-row--reverse" : ""}`}
-              >
-                <div className="experience-row__media">
-                  <EditableMediaFrame
-                    src={project.mediaSrc}
-                    mediaType={project.mediaType}
-                    label={project.placeholderTitle}
-                    aspectLabel={project.aspectLabel}
-                    instruction={project.placeholderInstruction}
-                    aspectRatio={project.aspect}
-                  />
-                </div>
+        <div className="wf-projects-grid">
+          {experience.projects.map((project, idx) => (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.65, delay: idx * 0.06, ease }}
+              className="wf-project-card"
+            >
+              <div className="wf-project-card__top">
+                <span className="wf-mono-xs">00{idx + 1}</span>
+                <span className="wf-pill-mono">{project.category}</span>
+              </div>
 
-                <div className="experience-row__content">
-                  <div className="experience-row__top">
-                    <span className="project-index">{project.number}</span>
-                    <span className="project-category">{project.category}</span>
+              <EditableMediaFrame
+                src={project.mediaSrc}
+                mediaType={project.mediaType}
+                label={project.placeholderTitle}
+                aspectLabel={project.aspectLabel}
+                instruction={project.placeholderInstruction}
+                aspectRatio="16/10"
+              />
+
+              <div className="wf-project-card__body">
+                <h3 className="wf-project-card__title">{project.title}</h3>
+                <p className="wf-project-card__desc">{project.description}</p>
+
+                <div className="wf-project-card__credits">
+                  <div>
+                    <span className="wf-mono-muted">CONTRIBUTION</span>
+                    <span>{project.contribution}</span>
                   </div>
-
-                  <h3 className="project-headline">{project.title}</h3>
-
-                  <p className="project-description">{project.description}</p>
-
-                  <dl className="project-credits">
-                    <div className="project-credit-row">
-                      <dt>Contribution</dt>
-                      <dd>{project.contribution}</dd>
-                    </div>
-                    <div className="project-credit-row">
-                      <dt>Editing</dt>
-                      <dd>{project.editing}</dd>
-                    </div>
-                  </dl>
+                  <div>
+                    <span className="wf-mono-muted">EDITING</span>
+                    <span>{project.editing}</span>
+                  </div>
                 </div>
-              </motion.article>
-            );
-          })}
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

@@ -6,10 +6,10 @@ import { portfolioData } from "../data/portfolioData";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export const Contact: React.FC = () => {
-  const { brand, contact } = portfolioData;
+  const { brand } = portfolioData;
   const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(brand.email);
       setCopied(true);
@@ -21,84 +21,63 @@ export const Contact: React.FC = () => {
 
   return (
     <>
-      <section id="contact" className="section contact-section">
-        <div className="container">
+      <section id="contact" className="wf-section wf-border-top">
+        <div className="wf-container">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, ease }}
-            className="contact-layout"
+            transition={{ duration: 0.65, ease }}
+            className="wf-contact-grid"
           >
-            <div className="contact-headline-col">
-              <span className="section-kicker">07 — CONTACT</span>
-              <h2 className="contact-headline">
-                <span>{contact.headlineLine1}</span>
+            <div className="wf-contact-left">
+              <span className="wf-handwritten wf-contact-hand">Contact with me!</span>
+              <h2 className="wf-contact-big">
+                Let&rsquo;s
                 <br />
-                <span className="contact-headline--italic">
-                  {contact.headlineLine2}
-                </span>
+                make something
               </h2>
-
-              <div className="contact-cta-row">
-                <a
-                  href={`mailto:${brand.email}`}
-                  className="btn-editorial btn-editorial--primary"
-                >
-                  <span>{contact.ctaLabel}</span>
-                  <ArrowUpRight size={16} strokeWidth={1.5} />
+              <div className="wf-contact-actions">
+                <a href={`mailto:${brand.email}`} className="wf-btn wf-btn--primary">
+                  <span>Send it</span>
+                  <ArrowUpRight size={15} strokeWidth={1.75} />
                 </a>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="wf-btn wf-btn--outline"
+                >
+                  {copied ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{copied ? "copied!" : brand.email}</span>
+                </button>
               </div>
             </div>
 
-            <div className="contact-details-col">
-              <div className="contact-detail-row">
-                <span className="meta-label">NAME</span>
-                <span className="contact-detail-val">{brand.name}</span>
+            <div className="wf-contact-right">
+              <div className="wf-contact-row">
+                <span className="wf-mono-muted">NAME</span>
+                <span>{brand.name}</span>
               </div>
-
-              <div className="contact-detail-row">
-                <span className="meta-label">LOCATION</span>
-                <span className="contact-detail-val">{brand.location}</span>
+              <div className="wf-contact-row">
+                <span className="wf-mono-muted">LOCATION</span>
+                <span>{brand.location}</span>
               </div>
-
-              <div className="contact-detail-row">
-                <span className="meta-label">EMAIL</span>
-                <div className="contact-email-wrap">
-                  <a href={`mailto:${brand.email}`} className="contact-email-link">
-                    {brand.email}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="copy-email-btn"
-                    aria-label="Copy email address"
-                  >
-                    {copied ? (
-                      <>
-                        <Check size={13} strokeWidth={1.75} />
-                        <span>COPIED</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={13} strokeWidth={1.6} />
-                        <span>COPY</span>
-                      </>
-                    )}
-                  </button>
-                </div>
+              <div className="wf-contact-row">
+                <span className="wf-mono-muted">EMAIL</span>
+                <a href={`mailto:${brand.email}`} className="wf-link-inline">
+                  {brand.email}
+                </a>
               </div>
-
-              <div className="contact-detail-row">
-                <span className="meta-label">INSTAGRAM</span>
+              <div className="wf-contact-row">
+                <span className="wf-mono-muted">INSTAGRAM</span>
                 <a
                   href={brand.instagramProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link"
+                  className="wf-link-inline"
                 >
                   <span>{brand.instagramHandle}</span>
-                  <ArrowUpRight size={15} strokeWidth={1.5} />
+                  <ArrowUpRight size={14} />
                 </a>
               </div>
             </div>
@@ -106,12 +85,18 @@ export const Contact: React.FC = () => {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <span>
-            {brand.wordmark} &copy; {brand.year}
-          </span>
-          <span>SOCIAL MEDIA &middot; CONTENT &middot; CREATIVITY</span>
+      <footer className="wf-footer wf-border-top">
+        <div className="wf-container wf-footer__inner">
+          <div className="wf-footer__brand">
+            <span className="wf-status-dot" aria-hidden="true" />
+            <span>Gracee Patidar &copy; {brand.year}</span>
+          </div>
+          <div className="wf-footer__links">
+            <a href="#about">about</a>
+            <a href="#experience">works</a>
+            <a href="#selected-work">playground</a>
+            <a href="#contact">contact</a>
+          </div>
         </div>
       </footer>
     </>

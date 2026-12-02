@@ -9,52 +9,54 @@ export const CreativeGallery: React.FC = () => {
   const { gallery } = portfolioData;
 
   return (
-    <section id="selected-work" className="section section-divider">
-      <div className="container">
+    <section id="selected-work" className="wf-section wf-border-top">
+      <div className="wf-container">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.75, ease }}
-          className="section-header-editorial"
+          transition={{ duration: 0.65, ease }}
+          className="wf-section__head"
         >
           <div>
-            <span className="section-kicker">04 — CREATIVE GALLERY</span>
-            <h2 className="section-heading">{gallery.heading}</h2>
+            <span className="wf-mono-label">PLAYGROUND / 001 &mdash; 006</span>
+            <h2 className="wf-h2">
+              Things I pointed
+              <br />
+              my camera at
+            </h2>
           </div>
-          <p className="section-supporting">
-            A curated index of promotional frames, reel covers, and behind-the-scenes
-            visual studies.
+          <p className="wf-handwritten wf-section__note">
+            I really love capturing moments
           </p>
         </motion.div>
 
-        <div className="curated-gallery-grid">
+        <div className="wf-playground-grid">
           {gallery.items.map((item, idx) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: idx * 0.04, ease }}
-              className={`gallery-cell gallery-cell--${item.sizeClass}`}
+              transition={{ duration: 0.6, delay: idx * 0.05, ease }}
+              className={`wf-playground-item wf-playground-item--${item.sizeClass}`}
             >
-              <div className="gallery-cell__media">
-                <EditableMediaFrame
-                  src={item.mediaSrc}
-                  mediaType={item.mediaType}
-                  label={item.placeholderTitle}
-                  aspectLabel={item.aspectLabel}
-                  instruction={item.placeholderInstruction}
-                  aspectRatio={item.proportion}
-                />
+              <div className="wf-playground-item__bar">
+                <span className="wf-mono-xs">00{idx + 1}</span>
+                <span className="wf-mono-muted">{item.category}</span>
               </div>
 
-              <div className="gallery-cell__caption">
-                <div className="gallery-cell__meta">
-                  <span className="gallery-cell__index">{item.index}</span>
-                  <span className="gallery-cell__cat">{item.category}</span>
-                </div>
-                <h3 className="gallery-cell__title">{item.title}</h3>
+              <EditableMediaFrame
+                src={item.mediaSrc}
+                mediaType={item.mediaType}
+                label={item.placeholderTitle}
+                aspectLabel={item.aspectLabel}
+                instruction={item.placeholderInstruction}
+                aspectRatio={item.proportion}
+              />
+
+              <div className="wf-playground-item__foot">
+                <span className="wf-playground-item__title">{item.title}</span>
               </div>
             </motion.article>
           ))}

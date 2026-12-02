@@ -1,70 +1,41 @@
-import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { portfolioData } from "../data/portfolioData";
+import React from "react";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Selected Work", href: "#selected-work" },
-  { label: "Instagram", href: "#instagram" },
-  { label: "Contact", href: "#contact" },
+  { label: "about", href: "#about" },
+  { label: "works", href: "#experience" },
+  { label: "instagram", href: "#instagram" },
+  { label: "playground", href: "#selected-work" },
+  { label: "contact", href: "#contact" },
 ];
 
 export const Navbar: React.FC = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <a href="#top" className="wordmark">
-          {portfolioData.brand.wordmark}
-        </a>
+    <>
+      {/* Minimal top status bar */}
+      <header className="wf-topbar">
+        <div className="wf-container wf-topbar__inner">
+          <a href="#top" className="wf-brand">
+            <span className="wf-status-dot" aria-hidden="true" />
+            <span>Gracee Patidar</span>
+          </a>
+          <span className="wf-mono-xs">INDORE, IN &bull; PORTFOLIO &rsquo;26</span>
+        </div>
+      </header>
 
-        <nav className="desktop-nav" aria-label="Primary Navigation">
+      {/* Signature Framer Floating Bottom Pill Navbar */}
+      <nav className="wf-floating-dock" aria-label="Primary Navigation">
+        <a href="#top" className="wf-dock__brand">
+          Gracee
+        </a>
+        <span className="wf-dock__sep" aria-hidden="true" />
+        <div className="wf-dock__links">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link">
+            <a key={link.href} href={link.href} className="wf-dock__link">
               {link.label}
             </a>
           ))}
-        </nav>
-
-        <button
-          type="button"
-          className="mobile-toggle"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-        >
-          {menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mobile-drawer"
-            aria-label="Mobile Navigation"
-          >
-            <div className="container mobile-drawer__inner">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="mobile-drawer__link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </header>
+        </div>
+      </nav>
+    </>
   );
 };
