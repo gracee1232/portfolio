@@ -721,8 +721,9 @@ button {
    ========================================================================== */
 .wf-playground-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
 }
 
 .wf-playground-item {
@@ -732,17 +733,11 @@ button {
   padding: 0.85rem;
 }
 
-.wf-playground-item--large-portrait {
-  grid-column: span 5;
-}
-
-.wf-playground-item--wide-cinematic {
-  grid-column: span 7;
-}
-
+.wf-playground-item--large-portrait,
+.wf-playground-item--wide-cinematic,
 .wf-playground-item--supporting-portrait,
 .wf-playground-item--supporting-square {
-  grid-column: span 4;
+  grid-column: span 1;
 }
 
 .wf-playground-item__bar {

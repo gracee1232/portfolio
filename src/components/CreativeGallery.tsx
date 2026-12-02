@@ -19,7 +19,7 @@ export const CreativeGallery: React.FC = () => {
           className="wf-section__head"
         >
           <div>
-            <span className="wf-mono-label">PLAYGROUND / 001 &mdash; 006</span>
+            <span className="wf-mono-label">PLAYGROUND / 001 &mdash; 004</span>
             <h2 className="wf-h2">
               Things I pointed
               <br />
